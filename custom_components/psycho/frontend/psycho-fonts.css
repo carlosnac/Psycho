@@ -1,0 +1,5 @@
+/* Fuentes locales para Psycho (antes cargadas desde Google Fonts).
+   Origen: github.com/google/fonts — licencia SIL Open Font License 1.1 (ver OFL-*.txt) */
+@font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url('Outfit-wght.ttf') format('truetype')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url('Figtree-wght.ttf') format('truetype')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('Inter-opsz-wght.ttf') format('truetype')}
