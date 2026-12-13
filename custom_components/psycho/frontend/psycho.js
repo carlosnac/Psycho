@@ -1,7 +1,7 @@
-const VERSION = '0.5.12';
+const VERSION = '0.5.12-es1';
 const BASE = new URL('.', import.meta.url).pathname;
-import {psychoI18n} from './i18n.js?v=0.5.11';
-const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch']];
+import {psychoI18n} from './i18n.js?v=0.5.12-es1';
+const LANGS = [['it','Italiano'],['en','English'],['fr','Français'],['de','Deutsch'],['es','Español']];
 
 const ARTS = [['Soggiorno','Soggiorno'],['Cucina','Cucina'],['Camera','Camera'],['Cameretta','Cameretta'],['Bagno','Bagno'],['Bagnetto','Lavanderia / bagnetto'],['Ingresso','Ingresso'],['Ripostiglio','Ripostiglio'],['Cantina','Cantina'],['Vespa','Palestra'],['Cabinet','Piante'],['Esterno','Esterno / giardino']];
 const GUESS = [['soggiorno','Soggiorno'],['salotto','Soggiorno'],['living','Soggiorno'],['sala','Soggiorno'],['cucina','Cucina'],['kitchen','Cucina'],['cameretta','Cameretta'],['camera','Camera'],['bedroom','Camera'],['vespa','Vespa'],['moto','Vespa'],['cabinet','Cabinet'],['esterno','Esterno'],['giardino','Esterno'],['garden','Esterno'],['jardin','Esterno'],['garten','Esterno'],['terrazz','Esterno'],['balcon','Esterno'],['terrasse','Esterno'],['bagnetto','Bagnetto'],['lavanderia','Bagnetto'],['bagno','Bagno'],['bath','Bagno'],['ingresso','Ingresso'],['entrata','Ingresso'],['corridoio','Ingresso'],['ripostiglio','Ripostiglio'],['cantina','Cantina'],['palestra','Vespa'],['gym','Vespa'],['fitness','Vespa'],['garage','Ripostiglio'],['piante','Cabinet'],['salon','Soggiorno'],['séjour','Soggiorno'],['wohnzimmer','Soggiorno'],['cuisine','Cucina'],['küche','Cucina'],['kinderzimmer','Cameretta'],['chambre','Camera'],['schlafzimmer','Camera'],['salle de bain','Bagno'],['bad','Bagno'],['entrée','Ingresso'],['flur','Ingresso'],['keller','Cantina'],['cave','Cantina']];

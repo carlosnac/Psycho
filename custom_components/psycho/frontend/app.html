@@ -1928,16 +1928,25 @@ Gradiente Fresco~Fresh Gradient~Dégradé frais~Frischer Verlauf
 Ebano Oro~Ebony Gold~Ébène et or~Ebenholz Gold
 Domus Taupe~Taupe Domus~Domus taupe~Domus Taupe
 Bento Chiaro~Light Bento~Bento clair~Bento hell
+oggi {}~today {}~aujourd'hui {}~heute {}
+ieri {}~yesterday {}~hier {}~gestern {}
+altro~more~plus~mehr
+chiudi~close~fermer~schließen
+precedente~previous~précédent~zurück
+successivo~next~suivant~weiter
+temperatura~temperature~température~Temperatur
+aria~air~air~Luft
 `;
 
+const __ESIT={"{} accese":"{} encendidas","{} accesi":"{} encendidos","accesa":"encendida","acceso":"encendido","accesi":"encendidos","spenta":"apagada","spento":"apagado","spegni":"apagar","accesa dalle {}":"encendido desde {}","oggi {}":"hoy {}","ieri {}":"ayer {}","altro":"más","chiudi":"cerrar","precedente":"anterior","successivo":"siguiente","temperatura":"temperatura","aria":"aire","Nessuna":"Ninguna","Nessuno":"Ninguno","casa":"casa","fuori":"fuera"}, __ESEN={"Good morning {}":"Buenos días, {}","Good afternoon {}":"Buenas tardes, {}","Good evening {}":"Buenas noches, {}","Good night {}":"Buenas noches, {}","Your home":"Tu casa","outside":"fuera","home":"casa","lights":"luces","Rooms":"Habitaciones","{} lights on":"{} luces encendidas","1 with lights on":"1 con luces encendidas","{} with lights on":"{} con luces encendidas","{} on":"{} encendidas","Look and personalisation":"Aspecto y personalización","Edit layout":"Editar distribución","Offline":"Sin conexión","all online":"todo conectado","Lights on":"Luces encendidas","on":"encendido","off":"apagado","on/off only":"solo encender/apagar","Which room do you want in this column?":"¿Qué habitación quieres en esta columna?","None":"Ninguna","Lights":"Luces","Appliances":"Electrodomésticos","standby":"en reposo","running":"en marcha","on since {}":"encendido desde {}","TV, Alexa and audio":"TV, Alexa y audio","Turn the room off":"Apagar la habitación","Tap the icon to change":"Toca el icono que quieras cambiar","↶ Back":"↶ Atrás","Back":"Atrás","Cancel":"Cancelar","Reset page":"Restablecer página","Reset everything":"Restablecer todo","Hidden ({})":"Ocultos ({})","Save":"Guardar","lights on":"luces encendidas","lights off":"luces apagadas","turn on or off":"encender o apagar","play or pause":"reproducir o pausar","previous":"anterior","next":"siguiente","volume down":"bajar volumen","volume up":"subir volumen","Change icons":"Cambiar iconos","Undo one step":"Deshacer un paso","waiting":"en espera","idle":"en espera","playing":"reproduciendo","paused":"en pausa","volume {}":"volumen {}","unavailable":"no disponible","not available":"no disponible","open":"abierto","closed":"cerrado","today":"hoy","yesterday":"ayer","temperature":"temperatura","humidity":"humedad","Heating":"Calefacción","Batteries":"Pilas","Cameras":"Cámaras","Doors & windows":"Puertas y ventanas","Doors and windows":"Puertas y ventanas","Turn all lights off":"Apagar todas las luces","Other":"Otros","Devices":"Dispositivos","Openings":"Aperturas","Close":"Cerrar","Done":"Hecho","Next":"Siguiente","Start":"Empezar","more":"más","close":"cerrar","air":"aire","Room":"Habitación","Home":"Casa","Language":"Idioma","Name in the greeting":"Nombre en el saludo","Header photo (optional)":"Foto de cabecera (opcional)"}; let __L=''; function __es(p,col){ if(__L!=='es') return p[col]; return (__ESIT[p[0]] ?? __ESEN[p[1]] ?? p[1]); }
 function psychoI18n(lang) {
-  const col = {en:1, fr:2, de:3}[lang];
+  __L=lang; const col = {en:1, fr:2, de:3, es:1}[lang];
   const exact = new Map(), rules = [], done = new WeakMap(), cache = new Map();
   if (col) for (const line of DICT.split('\n')) {
     const p = line.split('~');
     if (p.length < 4) continue;
-    if (!p[0].includes('{}')) exact.set(p[0], p[col]);
-    else rules.push({n:p[0].replace(/\{\}/g, '').length, out:p[col],
+    if (!p[0].includes('{}')) exact.set(p[0], __es(p,col));
+    else rules.push({n:p[0].replace(/\{\}/g, '').length, out:__es(p,col),
       re:new RegExp('^' + p[0].split('{}').map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.*?)') + '$')});
   }
   rules.sort((a, b) => b.n - a.n);
@@ -3042,7 +3051,7 @@ const art=n=>{try{let o=null;try{const bi=(typeof AS!=='undefined'&&AS&&String(A
 const eur=e=>{const v=parseFloat(st(e).state);return isNaN(v)?'–':v.toFixed(2).replace('.',',')};
 const watt=e=>{const x=st(e),v=parseFloat(x.state);return isNaN(v)?null:x.attributes.unit_of_measurement==='kW'?v*1000:v};
 const onOff=e=>{const u=usage(e);if(!u)return'';const on=!OFFS.includes(st(e).state),l=(t,d)=>`<small class="eu">${t} ${when(d)}</small>`;return on?l('accesa dalle',u.on):l('accesa',u.on)+l('spenta',u.off)};
-const aimg=(k,run)=>run&&ANIM.bosco[k]?(ANIM[pal]||ANIM[PB()]||ANIM.bosco)[k]:k==='i:rad'?Q('rad'):k.startsWith('i:')?I[k.slice(2)]:art(k);
+const aimg=(k,run)=>k==='lavastoviglie'?'art/lavavajillas_blanco.webp':run&&ANIM.bosco[k]?(ANIM[pal]||ANIM[PB()]||ANIM.bosco)[k]:k==='i:rad'?Q('rad'):k.startsWith('i:')?I[k.slice(2)]:art(k);
 window.aimg=(...x)=>aimg(...x);window.AK=(id,k)=>{try{return JSON.parse(localStorage.getItem('eco-kind')||'{}')[id]||k}catch(e){return k}};const apCard=(a,wide)=>{const x=st(a.sw),on=x.state==='on',w=a.pw?watt(a.pw):null,run=on&&(a.pw?w>5:true);
  const t=x.state==='unavailable'?'non disponibile':!on?'spento':!a.pw?'acceso':run?'in funzione':'in standby';
  return '<div class="card ap'+(run?' on':'')+'"><img src="'+aimg(AK(a.pw||a.sw,a.k),run)+'"'+(run&&ANIM.bosco[AK(a.pw||a.sw,a.k)]?' class="anm"':'')+' alt="" data-sga="info:'+(a.pw||a.sw)+'"><span class="apt"><b>'+esc(a.n)+'</b><small>'+t+(run&&w?' · '+Math.round(w)+' W':'')+'</small>'+(wide?'':onOff(a.sw))+'</span><button class="pw'+(on?' on':'')+'" data-sga="tg:'+a.sw+'" aria-label="'+esc(a.n)+'">'+pow+'</button>'+(wide?useRow(a.sw):'')+'</div>'};
