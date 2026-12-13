@@ -2823,7 +2823,7 @@ function heroAtm(){let H=null;try{H=parent.document.querySelector('home-assistan
   for(const k in S){if(k.startsWith('light.')&&S[k].state==='on'){lit=true;break}}}catch(e){}
  return {night,lit}}
 const HERO4=ED.HERO4;
-async function heroVariant(url,night,lit){return HERO4[(night?'n':'d')+(lit?'l':'a')]}
+async function heroVariant(url,night,lit){/* Foto propia de cabecera (día/noche): carlosnac */let P=null;try{P=parent.PSYCHO}catch(e){} if(P&&P.photo&&(url===P.photo||url===P.photoNight))return Promise.resolve(night&&P.photoNight?P.photoNight:P.photo);return HERO4[(night?'n':'d')+(lit?'l':'a')]}
 function placeAtm(hr,at){const R=hr.getBoundingClientRect(),W=R.width,H=R.height;if(!W||!H)return;const pk=Math.round(W)+'x'+Math.round(H)+':'+hr.querySelectorAll('*').length;if(at.dataset.pk===pk)return;at.dataset.pk=pk;
  const bl=[];hr.querySelectorAll('*').forEach(e=>{if(e===at||at.contains(e)||e.closest('.psyAtm'))return;const r=e.getBoundingClientRect();if(r.width<4||r.height<4||r.width>W*.5||r.height>H*.6)return;const t=e.tagName,leaf=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());const bg=getComputedStyle(e).backgroundColor;const vis=bg&&bg!=='rgba(0, 0, 0, 0)'&&bg!=='transparent';if(leaf||vis||t==='IMG'||t==='svg'||t==='BUTTON')bl.push(r)});
  const S=38,c=[];for(const top of [6,14,24,36]){for(let p=6;p<=94;p+=2){const x=W*p/100-S/2;if(x<4||x+S>W-4)continue;c.push([top,x,Math.abs(p-76)])}}
