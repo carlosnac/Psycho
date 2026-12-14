@@ -542,6 +542,7 @@ globalThis.PSYCHO_ES = {"Stanze, icone e sensori":"Habitaciones, iconos y sensor
 "{} finestre aperte":"{} ventanas abiertas",
 "finestre aperte":"ventanas abiertas",
 "accesa dalle {}":"encendido desde las {}",
+"accesa dalle":"encendida desde",
 "accesa da":"encendido hace",
 "accesa da {}":"encendido hace {}",
 "oggi accesa":"encendido hoy",

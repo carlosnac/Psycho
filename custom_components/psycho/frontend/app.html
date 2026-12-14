@@ -1108,7 +1108,7 @@ addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[dat
  const [k,v]=t.dataset.psv.split(':'),o=PSYV.get();
  if(k==='view')o.view=v;else if(k==='n')o.n=+v;else if(k==='room')o.room=t.dataset.psv.slice(5);else{const i=o[k].indexOf(v);i<0?o[k].push(v):o[k].splice(i,1)}
  PSYV.set(o);PSYV.body();if(typeof draw==='function')draw()},true);
-</script><style>body[data-col=brut] .card:not(.on) .sl{background:#1111111f!important}html body .shot:not(.icon) .st h1{color:#fff!important;text-shadow:0 1px 8px #000b,0 0 2px #0008!important}html body .shot:not(.icon) .st small{color:#fff!important;opacity:1!important;text-shadow:0 1px 6px #000c,0 0 2px #0008!important}@keyframes atmP{50%{opacity:.86}}.psyAtm>svg{animation:atmP 6s ease-in-out infinite;will-change:opacity}</style></head><body><div id="a"></div><script src="es.js?v=es2"></script><script src="images.js?v=3d5c3b44"></script><script>
+</script><style>body[data-col=brut] .card:not(.on) .sl{background:#1111111f!important}html body .shot:not(.icon) .st h1{color:#fff!important;text-shadow:0 1px 8px #000b,0 0 2px #0008!important}html body .shot:not(.icon) .st small{color:#fff!important;opacity:1!important;text-shadow:0 1px 6px #000c,0 0 2px #0008!important}@keyframes atmP{50%{opacity:.86}}.psyAtm>svg{animation:atmP 6s ease-in-out infinite;will-change:opacity}</style></head><body><div id="a"></div><script src="es.js?v=es3"></script><script src="images.js?v=3d5c3b44"></script><script>
 const PS=(()=>{try{return parent.PSYCHO||null}catch(e){return null}})();
 // Lingue di Psycho: le scritte sono in italiano nel codice, qui c'è la versione en / fr / de.
 // {} = parte variabile (numero, ora, nome). Una riga: italiano~inglese~francese~tedesco
@@ -1657,6 +1657,7 @@ con luci accese~with lights on~avec lumières allumées~mit Licht an
 {} finestre aperte~{} windows open~{} fenêtres ouvertes~{} Fenster offen
 finestre aperte~windows open~fenêtres ouvertes~Fenster offen
 accesa dalle {}~on since {}~allumé depuis {}~an seit {}
+accesa dalle~on since~allumé depuis~an seit
 accesa da~on for~allumé depuis~an seit
 accesa da {}~on for {}~allumé depuis {}~an seit {}
 oggi accesa~on today~aujourd'hui~heute an
