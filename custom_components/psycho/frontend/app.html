@@ -503,6 +503,14 @@ body:not([data-a-ri="pieno"]) .card.rm.lit{--lit:color-mix(in srgb,var(--on) 32%
 .bpk .brm{min-width:0;display:flex;flex-direction:column;gap:6px}
 .bpk .xh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:2px!important}
 
+/* Purificador / recirculación: respira y suelta ondas de aire (carlosnac) */
+.ap.pur.on>img{animation:purb 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes purb{0%,100%{transform:scale(1)}50%{transform:scale(1.035,1.02)}}
+.ap.pur::before,.ap.pur::after{content:"";position:absolute;left:50%;top:-12px;width:46px;height:28px;margin-left:-23px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cg fill='none' stroke='%232196f3' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M8 22c-3-4 3-7 0-11s3-7 0-10'/%3E%3Cpath d='M20 22c-3-4 3-7 0-11s3-7 0-10'/%3E%3Cpath d='M32 22c-3-4 3-7 0-11s3-7 0-10'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:0;pointer-events:none}
+.ap.pur.on::before{animation:pura 2.4s ease-out infinite}
+.ap.pur.on::after{animation:pura 2.4s ease-out 1.2s infinite}
+@keyframes pura{0%{opacity:0;transform:translateY(10px) scale(.7)}25%{opacity:.95}100%{opacity:0;transform:translateY(-12px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.ap.pur.on>img,.ap.pur.on::before,.ap.pur.on::after{animation:none}}
 @keyframes work{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-1.6px,.5px) rotate(-2.2deg)}50%{transform:translate(0,-1.2px) rotate(0)}75%{transform:translate(1.6px,.5px) rotate(2.2deg)}}
 .ap.on>img,.cc.on>img,.gh.run>img{animation:work .5s linear infinite}
 .ap.on>img.anm,.cc.on>img.anm,.gh.run>img.anm{animation:none}
@@ -3054,7 +3062,7 @@ const onOff=e=>{const u=usage(e);if(!u)return'';const on=!OFFS.includes(st(e).st
 const aimg=(k,run)=>k==='lavastoviglie'?'art/lavavajillas_blanco.webp':run&&ANIM.bosco[k]?(ANIM[pal]||ANIM[PB()]||ANIM.bosco)[k]:k==='i:rad'?Q('rad'):k.startsWith('i:')?I[k.slice(2)]:art(k);
 window.aimg=(...x)=>aimg(...x);window.AK=(id,k)=>{try{return JSON.parse(localStorage.getItem('eco-kind')||'{}')[id]||k}catch(e){return k}};const apCard=(a,wide)=>{const x=st(a.sw),on=x.state==='on',w=a.pw?watt(a.pw):null,run=on&&(a.pw?w>5:true);
  const t=x.state==='unavailable'?'non disponibile':!on?'spento':!a.pw?'acceso':run?'in funzione':'in standby';
- return '<div class="card ap'+(run?' on':'')+'"><img src="'+aimg(AK(a.pw||a.sw,a.k),run)+'"'+(run&&ANIM.bosco[AK(a.pw||a.sw,a.k)]?' class="anm"':'')+' alt="" data-sga="info:'+(a.pw||a.sw)+'"><span class="apt"><b>'+esc(a.n)+'</b><small>'+t+(run&&w?' · '+Math.round(w)+' W':'')+'</small>'+(wide?'':onOff(a.sw))+'</span><button class="pw'+(on?' on':'')+'" data-sga="tg:'+a.sw+'" aria-label="'+esc(a.n)+'">'+pow+'</button>'+(wide?useRow(a.sw):'')+'</div>'};
+ return '<div class="card ap'+(run?' on':'')+(AK(a.pw||a.sw,a.k)==='i:purificatore'?' pur':'')+'"><img src="'+aimg(AK(a.pw||a.sw,a.k),run)+'"'+(run&&ANIM.bosco[AK(a.pw||a.sw,a.k)]?' class="anm"':'')+' alt="" data-sga="info:'+(a.pw||a.sw)+'"><span class="apt"><b>'+esc(a.n)+'</b><small>'+t+(run&&w?' · '+Math.round(w)+' W':'')+'</small>'+(wide?'':onOff(a.sw))+'</span><button class="pw'+(on?' on':'')+'" data-sga="tg:'+a.sw+'" aria-label="'+esc(a.n)+'">'+pow+'</button>'+(wide?useRow(a.sw):'')+'</div>'};
 const APPS={'com.netflix.ninja':['Netflix','#c4161c'],'com.disney.disneyplus':['Disney+','#1b3f9c'],'com.amazon.firebat':['Prime Video','#0b79a8'],'com.amazon.avod':['Prime Video','#0b79a8'],'com.amazon.tv.launcher':['Home','#4a4f57'],'com.amazon.firetv.youtube':['YouTube','#c4161c'],'com.google.android.youtube.tv':['YouTube','#c4161c'],'com.spotify.tv.android':['Spotify','#17803d'],'it.rai.raiplay':['RaiPlay','#0A6EBD'],'it.mediaset.mediasetplay':['Mediaset','#2E3192'],'com.dazn':['DAZN','#2b2d30'],'it.sky.now':['NOW','#00756f'],'com.plexapp.android':['Plex','#8a6200'],'org.xbmc.kodi':['Kodi','#1283ab'],'com.amazon.music.tv':['Amazon Music','#1b6f9b']};
 const IC=d=>`<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="${d}"/></svg>`;
 const MI={prev:'M6 5h2v14H6zM20 5v14L9 12z',play:'M4 5v14l9-7zM15 5h2v14h-2zM19 5h2v14h-2z',next:'M16 5h2v14h-2zM4 5l11 7-11 7z',vd:'M3 9v6h4l5 4V5L7 9zM15 11h6v2h-6z',vm:'M3 9v6h4l5 4V5L7 9zM15 9l1.4-1.4L19 10.2l2.6-2.6L23 9l-2.6 2.6L23 14.2l-1.4 1.4L19 13l-2.6 2.6L15 14.2l2.6-2.6z',vu:'M3 9v6h4l5 4V5L7 9zM17 8h2v3h3v2h-3v3h-2v-3h-3v-2h3z'};
