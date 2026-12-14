@@ -3682,7 +3682,7 @@ function psyFun(){const R=Object.values(ROOMS),on=e=>st(e).state==='on',zs=rooms
  else if(hasCl)h+='<button type="button" class="card efa efq" data-go="x:zone" style="margin-top:8px"><span class="efi"><img src="'+Q('rad')+'" alt=""></span><span class="efx"><b>Riscaldamento a riposo</b><small>nessuna zona sta scaldando</small></span><em>›</em></button>';
  const al=[...lit,...sws];
  if(al.length)h+=HS('Luci accese',al.length,'hl',al.map(lrow).join(''));
- if(run.length)h+=HS('Elettrodomestici in funzione',run.length,'ha',run.map(a=>{const w=a.pw?watt(a.pw):null;return '<div class="card ap on"><img src="'+aimg(AK(a.pw||a.sw,a.k),true)+'"'+(ANIM.bosco[AK(a.pw||a.sw,a.k)]?' class="anm"':'')+' alt="" data-sga="info:'+(a.pw||a.sw)+'"><span class="apt"><b>'+esc(a.n)+'</b><small>'+(w?Math.round(w)+' W':'acceso')+'</small></span></div>'}).join(''));
+ if(run.length)h+=HS('Elettrodomestici in funzione',run.length,'ha',run.map(a=>{const w=a.pw?watt(a.pw):null;return '<div class="card ap on'+(AK(a.pw||a.sw,a.k)==='i:purificatore'?' pur':'')+'"><img src="'+aimg(AK(a.pw||a.sw,a.k),true)+'"'+(ANIM.bosco[AK(a.pw||a.sw,a.k)]?' class="anm"':'')+' alt="" data-sga="info:'+(a.pw||a.sw)+'"><span class="apt"><b>'+esc(a.n)+'</b><small>'+(w?Math.round(w)+' W':'acceso')+'</small></span></div>'}).join(''));
  return h}
 // terza colonna: una stanza come il Cabinet in Casa Eco (foto, luci, il resto richiuso)
 function psyRoom(){const id=psyPick();if(!id)return PSYV.get().room==='-'?'':psyAsk();
