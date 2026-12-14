@@ -108,7 +108,7 @@ class PsychoPanel extends HTMLElement {
   name(id, area) {
     let n = this.hass.states[id]?.attributes.friendly_name || id;
     const a = area && this.hass.areas[area]?.name;
-    if (a && n.toLowerCase().endsWith(' ' + a.toLowerCase())) n = n.slice(0, -a.length - 1);
+    if (a && n.toLowerCase().endsWith(' ' + a.toLowerCase())) { const r = n.slice(0, -a.length - 1); if (!/^(luz|luces|luce|luci|light|lights)$/i.test(r.trim())) n = r; }
     return n;
   }
   dc(id) { return this.hass.states[id]?.attributes.device_class; }
