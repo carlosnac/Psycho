@@ -3794,7 +3794,7 @@ const n0=v=>v==null||isNaN(v)?'–':Math.round(v),mm=v=>(+v).toFixed(1).replace(
 const dk=x=>{const d=new Date(x);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()},hk=x=>dk(x)+'-'+new Date(x).getHours();
 const hass=()=>parent.document.querySelector('home-assistant').hass;
 let un=[],ov=null,daily=null,hourly=null,ad=null,ah=null,sel=0;
-const pD=x=>{const f=(ad||[]).find(a=>dk(a.datetime)===dk(x));return f?f.precipitation_probability:null};
+const pD=x=>{const f=(ad||[]).find(a=>dk(a.datetime)===dk(x)),hs=(ah||[]).filter(a=>dk(a.datetime)===dk(x)).map(a=>a.precipitation_probability||0);return f||hs.length?Math.max(f?f.precipitation_probability||0:0,...hs):null};
 const pH=x=>{const f=(ah||[]).find(a=>hk(a.datetime)===hk(x));return f?f.precipitation_probability:null};
 function close(){sel=0;un.forEach(u=>{try{u()}catch(e){}});un=[];if(ov)ov.remove();ov=null}
 function render(){if(!ov)return;const H=hass(),s=H.states[ENT];if(!s)return;const a=s.attributes,h0=(hourly||[])[0]||{},t0=(daily||[])[0]||{},sun=H.states['sun.sun'],night=sun&&sun.state==='below_horizon';
