@@ -3290,7 +3290,7 @@ addEventListener('pointercancel',()=>{drag=null});
 
 function entAt(t){const q=x=>t.closest(x);let c;
  if(q('button.sw,button.pw,button.more,.sl,.rid,.rb,.pm,.mc,.zr button,.dg,.mns,.xi'))return null;
- if(c=q('.hero .fc')){const H=CFG.home||{};for(const[k,e]of[['o1',H.to||(H.weather&&'psy.to')],['o2',H.ho||(H.weather&&'psy.ho')],['i1',H.tc||(psyIds('psy.tc').length&&'psy.tc')],['i2',H.hc||(psyIds('psy.hc').length&&'psy.hc')],['i3',H.air]])if(c.classList.contains(k))return e||null;return null}
+ if(c=q('.hero .fc')){const H=CFG.home||{};for(const[k,e]of[/* o1 abre la pantalla del tiempo: carlosnac */['o2',H.ho||(H.weather&&'psy.ho')],['i1',H.tc||(psyIds('psy.tc').length&&'psy.tc')],['i2',H.hc||(psyIds('psy.hc').length&&'psy.hc')],['i3',H.air]])if(c.classList.contains(k))return e||null;return null}
  if(c=q('.card.rm')){const R=ROOMS[c.dataset.go];if(!R)return null;if(q('.big'))return R.T||R.CL;if(q('.hu'))return R.U;if(q('.vl'))return R.CL;return null}
  if(c=q('.zc')){const z=c.querySelector('.zn'),R=ROOMS[z.dataset.go||CUR];if(q('.zn'))return null;if(q('.zt'))return R.T||R.CL;if(q('.zf')||q('.zr b'))return R.CL;return null}
  if(q('.dh .zf'))return CL;if(q('.dv0 .num'))return q('[data-dial]').dataset.dial;
@@ -3760,7 +3760,7 @@ const ENT='weather.casa',AE='weather.toda_la_casa_aemet',DIAS=['Dom','Lun','Mar'
 const COND={'clear-night':'Despejado','cloudy':'Nublado','exceptional':'Excepcional','fog':'Niebla','hail':'Granizo','lightning':'Tormenta','lightning-rainy':'Tormenta con lluvia','partlycloudy':'Intervalos nubosos','pouring':'Lluvia intensa','rainy':'Lluvia','snowy':'Nieve','snowy-rainy':'Aguanieve','sunny':'Soleado','windy':'Viento','windy-variant':'Viento y nubes'};
 const icon=c=>{const W=(window.ED||{}).WI||{};const k=/rain|pour|lightning/.test(c)?'pioggia':/snow|hail/.test(c)?'neve':/partly/.test(c)?'meteo':/cloud|fog|wind|exceptional/.test(c)?'nuvola':'sun';return W[k]||''};
 const DROP='<svg viewBox="0 0 24 24" width="10" height="10" fill="#2f7fc1" style="vertical-align:-1px;margin-right:2px"><path d="M12 3C12 3 5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3Z"/></svg>';
-const st=D.createElement('style');st.textContent=`.hero .fc.o1,.hero .fc.o2{cursor:pointer}
+const st=D.createElement('style');st.textContent=`.hero .fc.o1{cursor:pointer}
 .wxov{position:fixed;inset:0;z-index:999;background:rgba(18,30,22,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
 .wxs{position:relative;width:min(440px,100%);max-height:92vh;overflow:auto;background:var(--bg,#eef3ea);border-radius:26px 26px 0 0;padding:14px 14px 22px;box-shadow:0 -6px 30px #0003;animation:wxu .25s ease-out;box-sizing:border-box}
 @keyframes wxu{from{transform:translateY(40px);opacity:0}}
@@ -3811,7 +3811,7 @@ async function open(){if(ov)return;ov=D.createElement('div');ov.className='wxov'
 ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.wxx'))return close();const bk=e.target.closest('.wxbk'),r=e.target.closest('.wxr');if(bk||r){sel=bk?0:+r.dataset.d;render();const t=ov.querySelector('.wxht');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});render();
 const c=hass().connection,sub=(id,t,cb)=>c.subscribeMessage(m=>{cb(m.forecast);render()},{type:'weather/subscribe_forecast',entity_id:id,forecast_type:t}).then(u=>un.push(u)).catch(()=>{});
 sub(ENT,'daily',f=>daily=f);sub(ENT,'hourly',f=>hourly=f);if(hass().states[AE]){sub(AE,'daily',f=>ad=f);sub(AE,'hourly',f=>ah=f)}}
-D.addEventListener('click',e=>{const c=e.target.closest('.hero .fc.o1,.hero .fc.o2');if(c){e.preventDefault();e.stopPropagation();open()}},true);
+D.addEventListener('click',e=>{const c=e.target.closest('.hero .fc.o1');if(c){e.preventDefault();e.stopPropagation();open()}},true);
 D.addEventListener('keydown',e=>{if(e.key==='Escape')close()});window.__psyWxOpen=open;})();
 </script>
 </body></html>
